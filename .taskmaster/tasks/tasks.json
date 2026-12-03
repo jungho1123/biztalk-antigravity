@@ -1,0 +1,199 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": "1",
+        "title": "저장소와 Python 개발 환경 준비",
+        "description": "PRD §3·§6·§8 STEP 1 및 부록. 기존 저장소를 활용해 Windows에서 백엔드와 프론트엔드를 시작할 기본 환경을 준비한다.",
+        "details": "Python 3.11 이상과 Git을 확인한다. 기존 origin이 프로젝트의 GitHub 저장소인지 확인하고, 저장소가 필요한 경우에만 새로 마련한다. PRD의 backend/{routers,services,prompts,models}와 frontend/{css,js} 파일 구조를 준비한다. Context7 및 공식 패키지 정보에서 Python 3.11과 호환되는 최신 fastapi, uvicorn, langchain, langchain-upstage, python-dotenv, pydantic 버전을 확인해 backend/requirements.txt에 명시하고, 프로젝트의 .venv에 설치한다. 루트 .env에는 기존 UPSTAGE_API_KEY를 재사용하거나 필요한 경우 발급받아 넣고, .env.example에는 자리표시자만 둔다. .gitignore에서 .env, __pycache__/, *.pyc, .DS_Store, node_modules/와 로컬 가상환경 제외를 확인한다.",
+        "testStrategy": "python --version, git --version과 .venv의 pip check를 확인한다. git check-ignore로 .env와 .venv 제외를 확인하고, 배포 대상 파일에 실제 키가 없는지 값 출력 없이 점검한다.",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-12-03T08:53:53.502Z"
+      },
+      {
+        "id": "2",
+        "title": "Upstage Solar-Pro4 연동 방식 사전 확인",
+        "description": "PRD §1·§3·§8 STEP 2·§9. 제공자 연동 전 Upstage 공식 문서와 LangChain 연동 문서에서 필요한 계약을 확인한다.",
+        "details": "Upstage 공식 Console 문서에서 Solar-Pro4의 실제 API 모델 ID와 대소문자, 사용 가능 조건, 인증 방식과 UPSTAGE_API_KEY 사용법을 확인한다. langchain-upstage 공식 문서에서 ChatUpstage 초기화, 시스템/사용자 메시지 전달, 호출 방식, 응답 본문의 구조와 실패 처리 방법을 확인하고 이후 통합 태스크에 전달한다. 개요서의 Solar-Pro3 표기와 달리 구현 대상은 PRD의 Solar-Pro4를 따른다.",
+        "testStrategy": "공식 문서 링크와 확인한 모델 ID, 연동 클래스, 인증 및 응답 읽기 방법을 기록하고, 연동 태스크에서 그대로 재현할 수 있는지 점검한다.",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-12-03T08:53:53.508Z"
+      },
+      {
+        "id": "3",
+        "title": "Pydantic 변환 요청·응답 스키마 정의",
+        "description": "PRD §6·§7·§8 STEP 2 ①. backend/models/schemas.py에서 변환 API의 JSON 계약과 입력 검증을 정의한다.",
+        "details": "ConvertRequest에 필수 문자열 text(1자 이상)와 target_audience(boss, colleague, client, team 중 하나)를 정의한다. ConvertResponse는 converted_text, target_audience, original_text를 제공한다. original_text에는 받은 원문을 보존한다.",
+        "testStrategy": "문서의 요청 예시, 1자 입력, 네 가지 수신 대상은 통과하고, 필수 필드 누락, 빈 문자열, 문자열이 아닌 값, 지원하지 않는 수신 대상은 모델 검증에서 거부되는지 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "1"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "4",
+        "title": "수신 대상별 한국어 시스템 프롬프트 작성",
+        "description": "개요서 §4와 PRD §5·§6·§8 STEP 2 ②. backend/prompts/templates.py에 수신 대상 네 가지의 프롬프트를 작성한다.",
+        "details": "PROMPTS에 boss(격식 있고 공손하며 간결한 경어체), colleague(정중하고 협조적인 업무 어조), client(친절하고 신뢰감을 주는 서비스 어조), team(간결하고 실무적인 어조)를 매핑한다. 원문의 핵심 내용과 의도를 보존하도록 요청하고, 시스템 지시와 사용자 원문은 연동 시 별도 메시지로 전달할 수 있게 구성한다.",
+        "testStrategy": "요청 계약의 수신 대상 코드 네 가지가 각각 고유한 프롬프트에 대응하며, 각 프롬프트에 문서가 명시한 어조가 반영되는지 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "1"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "5",
+        "title": "LangChain으로 Solar-Pro4 변환 서비스 구현",
+        "description": "PRD F-03 및 §6·§8 STEP 2 ③. backend/services/tone_converter.py에서 프롬프트와 원문을 Upstage에 전달하고 변환 문장을 반환한다.",
+        "details": "사전 조사 결과에 따라 ChatUpstage와 확인된 Solar-Pro4 모델 ID를 사용한다. 루트 .env의 UPSTAGE_API_KEY 또는 배포 런타임의 환경 변수를 읽는다. 대상별 시스템 프롬프트와 원문을 분리해 전달하고, 응답에서 변환 문자열을 추출한다. 호출 실패가 라우터로 전달되게 하고, 제공자 오류 상세나 키가 클라이언트에 노출되지 않도록 한다. PRD의 실습 범위에 맞춰 자동 재시도 로직은 추가하지 않는다.",
+        "testStrategy": "호출을 제어한 검증에서 수신 대상별 시스템 메시지와 원문, 응답 문자열 추출, 제공자 예외 전달을 확인한다. 키가 준비되면 예제 원문으로 Solar-Pro4 실호출이 성공하는지 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "2",
+          "4"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "6",
+        "title": "POST /api/convert 라우터와 오류 응답 구현",
+        "description": "PRD F-03 및 §6·§7·§8 STEP 2 ④. backend/routers/convert.py에서 요청 검증, 변환 서비스 호출, 응답 직렬화를 연결한다.",
+        "details": "유효한 요청을 변환 서비스에 전달하고 200 JSON에 converted_text, target_audience, original_text를 담는다. 요청 유효성 오류에는 422를 반환하고, text 누락에는 PRD 예시의 detail 메시지를 적용한다. 제공자 실패 시 500과 {\"detail\":\"LLM API 호출 중 오류가 발생했습니다.\"}를 반환한다.",
+        "testStrategy": "변환 서비스를 제어해 200의 필드와 값, 잘못된 입력의 422 및 서비스 호출 차단, 제공자 예외의 500과 사용자 메시지를 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "3",
+          "5"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "7",
+        "title": "입력·수신 대상·결과 영역의 HTML과 CSS 작성",
+        "description": "개요서 §8과 PRD F-01·F-02·F-04~F-06 및 §6·§8 STEP 3 ①~②·§9. 기본 화면을 HTML5와 CSS3으로 작성한다.",
+        "details": "frontend/index.html과 frontend/css/style.css에 원문 입력창, 상사/임원·타팀 동료·고객/외부·팀 내 동료 선택 버튼, 변환 버튼, 로딩 및 오류 표시 영역, 결과 영역과 복사 버튼을 배치한다. 선택 버튼에 네 API 코드를 연결하고 선택 상태는 PRD 예시처럼 파란 배경으로 표시한다.",
+        "testStrategy": "브라우저에서 입력, 선택, 변환, 결과, 복사에 필요한 요소가 보이고 네 버튼의 데이터가 API 코드와 일치하는지 확인한다. 선택 스타일이 일반 상태와 시각적으로 구분되는지 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "1"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "8",
+        "title": "FastAPI 앱, 헬스 체크, CORS와 정적 페이지 구성",
+        "description": "PRD §2·§6·§7·§8 STEP 2 ⑤. backend/main.py를 로컬 실행 진입점으로 구성하고 백엔드 API와 프론트엔드 파일을 제공한다.",
+        "details": "변환 라우터를 /api 아래에 등록하고, GET /health는 {\"status\":\"ok\"}를 반환하도록 한다. 기본 Swagger UI를 /docs에 유지한다. GET /에서 frontend/index.html을 제공하고 CSS·JS 경로를 연결하되 /api, /health, /docs를 정적 라우트가 가리지 않도록 한다. 작업 디렉터리에 관계없이 저장소 경로를 기준으로 자산을 찾고, 로컬 브라우저의 교차 출처 호출을 위한 CORS를 설정한다.",
+        "testStrategy": "backend에서 uvicorn main:app --reload --port 8000으로 기동한다. /health의 200과 본문, /docs의 API 표시, / 및 CSS 응답, 허용된 로컬 출처의 OPTIONS 응답을 확인한다. JS 자산은 구현 후 브라우저 통합 검증에서 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "6",
+          "7"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "9",
+        "title": "브라우저 변환 흐름과 클립보드 복사 구현",
+        "description": "PRD F-01~F-06과 §7·§8 STEP 3 ③·§9. frontend/js/app.js에서 순수 JavaScript로 화면 동작을 연결한다.",
+        "details": "한 번에 하나의 수신 대상만 활성화한다. 원문이나 대상이 비어 있으면 요청 전 안내하고, 입력을 보존한 채 {text, target_audience}를 POST /api/convert로 보낸다. FastAPI와 Vercel에서 제공하는 페이지는 현재 출처의 상대 경로를 사용하고, HTML 파일을 직접 열어 확인하는 로컬 모드에서는 http://localhost:8000으로 호출한다. 요청 중 로딩을 표시하고 중복 제출을 막는다. 응답 상태를 확인해 성공하면 converted_text를 출력하고, 422·500·네트워크 오류를 안내하며 모든 경로에서 로딩을 해제한다. 결과 복사 버튼은 클립보드에 변환 문장만 복사하고 성공이나 실패를 알린다.",
+        "testStrategy": "대상 단일 선택, 빠진 입력 안내와 요청 차단, 요청 본문, 지연 중 로딩과 중복 제출 차단, 성공 출력, 422·500·네트워크 실패 뒤 로딩 해제, 복사 내용과 피드백을 브라우저에서 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "8"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "10",
+        "title": "로컬 백엔드 API 수용 기준 검증",
+        "description": "PRD §2·§7·§8 STEP 2 ⑥ 및 AGENTS.md. 로컬에서 서비스 계약과 실제 모델 연동을 확인한다.",
+        "details": "Python 가상환경으로 FastAPI를 실행하고 /health와 /docs를 확인한다. PRD의 한국어 원문을 동일하게 유지해 boss, colleague, client, team 각각을 실제 Solar-Pro4로 변환한다. 응답 필드·원문 보존·대상별 말투·빈 결과 여부를 검토한다. 잘못된 요청의 422와 재현 가능한 제공자 실패의 500 및 오류 본문을 확인한다.",
+        "testStrategy": "네 수신 대상 모두 200, 누락·빈 원문·미지원 대상은 422, 제어된 제공자 실패는 500을 확인한다. /health의 상태와 Swagger에서 변환 요청을 보낼 수 있는지 함께 점검한다.",
+        "status": "pending",
+        "dependencies": [
+          "8"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "11",
+        "title": "로컬 브라우저에서 입력부터 복사까지 검증",
+        "description": "개요서 §8, PRD §2·F-01~F-06·§8 STEP 3 ④ 및 AGENTS.md. 실제 페이지에서 전체 사용 흐름을 확인한다.",
+        "details": "FastAPI 루트에서 HTML·CSS·JS가 정상 로드되는지 확인하고, frontend/index.html을 직접 열어 로컬 API 호출도 확인한다. 네 대상 선택과 대표 원문 변환을 수행한다. 지연 응답, 백엔드 오류와 연결 실패를 재현해 화면 복구 후 새 입력으로 다시 변환할 수 있는지 확인한다. 표시 문장을 실제로 붙여 넣어 복사 결과를 확인한다.",
+        "testStrategy": "수신 대상 단일 선택, 미입력 안내, 로딩 표시와 해제, 결과 표시, 클립보드 복사, 오류 메시지와 UI 복구를 브라우저로 점검한다. 직접 열기에서 CORS 오류 없이 요청되는지 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "9",
+          "10"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "12",
+        "title": "검증된 프로젝트를 GitHub에 업로드",
+        "description": "개요서 §6·§7 및 PRD §2·§8 STEP 4 ①. 배포에 사용할 GitHub 저장소에 검증된 전체 코드를 올린다.",
+        "details": "확인된 프로젝트 저장소에 백엔드, 프론트엔드, 의존성 파일과 필요한 설정을 커밋하고 배포 대상 브랜치에 푸시한다. 커밋 전 스테이징된 파일에서 루트 .env, 실제 API 키, 가상환경이 빠졌는지 확인한다.",
+        "testStrategy": "GitHub의 대상 브랜치에 기대한 커밋과 필수 파일이 보이는지 확인하고 .env와 실제 키가 포함되지 않았는지 점검한다.",
+        "status": "pending",
+        "dependencies": [
+          "11"
+        ],
+        "priority": "medium",
+        "subtasks": []
+      },
+      {
+        "id": "13",
+        "title": "Vercel에 프론트엔드와 FastAPI 함께 배포",
+        "description": "개요서 §6·§7 및 PRD §2·§8 STEP 4 ②~③와 부록. 한 Vercel 프로젝트에서 UI와 FastAPI에 접근할 수 있게 배포한다.",
+        "details": "Vercel 공식 문서에서 FastAPI 진입점과 Python 의존성 및 정적 자산 포함 방식을 확인한 뒤, GitHub 저장소를 연결해 frontend와 backend 모두 배포에 포함한다. Vercel 런타임 환경 변수에서 UPSTAGE_API_KEY를 설정한다. 배포 페이지는 같은 출처의 /api/convert를 호출하도록 하고, 분리된 출처가 필요한 경우 실제 배포 도메인에 맞춰 API 주소와 CORS를 설정한다. 다시 쓰기 규칙이 /api/convert, /health, /docs 또는 정적 자산 경로를 가리지 않게 한다.",
+        "testStrategy": "Vercel 빌드와 배포 성공, 배포 URL의 루트 페이지·CSS·JS와 /health·/docs 응답을 확인한다. 브라우저의 변환 요청이 localhost가 아닌 배포 API에 도달하는지 확인한다.",
+        "status": "pending",
+        "dependencies": [
+          "12"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "14",
+        "title": "배포 URL의 실변환과 최종 완료 기준 검증",
+        "description": "PRD §2·§8 STEP 4 ④와 개요서 §6. 배포된 서비스의 화면과 실제 Solar-Pro4 연동을 확인하고 MVP 완료 여부를 판정한다.",
+        "details": "Vercel HTTPS 페이지에서 동일한 한국어 원문을 네 수신 대상에 변환해 실제 응답과 어조 차이를 검토한다. 브라우저에서 로딩, 결과 표시, 복사를 확인하고, 프론트엔드 → FastAPI → Solar-Pro4 → 화면 흐름이 배포 환경에서 작동하는지 확인한다. PRD 완료 체크리스트의 백엔드·프론트엔드·GitHub·Vercel 항목을 대조한다.",
+        "testStrategy": "배포 URL, 상태 확인 결과, 네 대상의 성공 응답과 말투 점검, 브라우저 복사 확인 결과로 수용 기준을 판정한다.",
+        "status": "pending",
+        "dependencies": [
+          "13"
+        ],
+        "priority": "high",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "version": "1.0.0",
+      "lastModified": "2026-12-03T08:53:53.509Z",
+      "taskCount": 14,
+      "completedCount": 2,
+      "tags": [
+        "master"
+      ]
+    }
+  }
+}

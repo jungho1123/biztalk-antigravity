@@ -118,22 +118,29 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 | 프론트엔드 | HTML5 / CSS3 / JavaScript (ES6+) | 프레임워크 없음 |
 | 백엔드 | Python 3.11+ / FastAPI / Uvicorn | |
 | AI 연동 | 최신 langchain / langchain-upstage | |
-| AI 모델 | Upstage Solar-Pro4 | |
+| AI 모델 | Upstage Solar Pro 4 | API 모델 ID `solar-pro4` |
 | 환경 변수 | python-dotenv | `.env` 파일 관리 |
 | 버전 관리 | Git / GitHub | |
 | 배포 | Vercel | 프론트엔드와 백엔드 배포 |
 
 ### 사전 준비
 
-```bash
-# Python 버전 확인 (3.11 이상)
+저장소 루트에서 PowerShell로 실행합니다. Windows에서는 Python 3.11을 권장합니다. 이번 의존성 조합에서 `langchain-upstage`가 사용하는 `tokenizers`는 Windows용 Python 3.11 바이너리를 제공하며, Python 3.14에서는 소스 빌드가 필요합니다.
+
+```powershell
 python --version
-
-# 패키지 설치
-pip install fastapi uvicorn langchain python-dotenv langchain-upstage
-
-# Git 설치 확인
 git --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+기본 `python`이 다른 버전이고 `uv`를 사용하는 경우, 가상환경을 만드는 줄을 아래 절차로 대체합니다.
+
+```powershell
+uv python install 3.11 --no-bin
+$biztalkPython = uv python find --managed-python 3.11
+& $biztalkPython -m venv .venv
 ```
 
 ### .env 파일 구성
@@ -143,7 +150,7 @@ git --version
 UPSTAGE_API_KEY=your_api_key_here
 ```
 
-> ⚠️ `.env` 파일은 절대 GitHub에 올리지 않습니다. `.gitignore`에 반드시 추가하세요.
+루트 `.env`가 이미 있다면 `UPSTAGE_API_KEY`를 재사용합니다. 새 환경에서는 [`.env.example`](../../.env.example)을 참고해 루트 `.env`를 만들고, [Upstage Console](https://console.upstage.ai/)에서 발급한 키를 넣습니다. 실제 키는 Git에서 제외되는 `.env` 또는 배포 환경 변수에만 저장합니다.
 
 ---
 
@@ -222,9 +229,13 @@ biztalk_antigravity/
 │   │   └── style.css
 │   └── js/
 │       └── app.js
-├── .env                    # API 키 (git 제외)
+├── .env                       # API 키 (Git 제외)
+├── .env.example               # 환경 변수 자리표시자
 ├── .gitignore
-└── PRD_업무말투변환기.md
+└── .taskmaster/
+    └── docs/
+        ├── 개요서_업무말투변환기.md
+        └── PRD_업무말투변환기.md
 ```
 
 ---
@@ -290,28 +301,36 @@ FastAPI는 Swagger UI를 기본 제공하므로 서버가 기동 중인 상태�
 
 ## 8. 단계별 구현 순서
 
-### [ ] STEP 1. 환경 준비
+### [x] STEP 1. 환경 준비
 
-1. GitHub 레포지토리 생성 (`biztalk_antigravity`)
-2. 디렉토리 구조 생성
-3. `.gitignore` 작성 — `.env` 반드시 포함
-4. Upstage API 키 발급 및 `.env` 파일 작성
-5. `backend/requirements.txt` 작성하고 의존성(package)의 최신 버전(use context7)을 명시해야 함
-6. 가상환경(`.venv`) 폴더를 생성하고 `backend/requirements.txt` 명시된 의존성(package)을 가상환경 폴더에 설치해야 함
+1. 기존 GitHub 저장소 `jungho1123/biztalk-antigravity`와 `origin` 연결을 확인합니다.
+2. PRD의 `backend/`와 `frontend/` 디렉토리 구조를 준비합니다.
+3. `.gitignore`에서 `.env`, `.venv/`, Python 캐시와 로컬 의존성 디렉토리가 제외되는지 확인합니다.
+4. 루트 `.env`에서 `UPSTAGE_API_KEY`를 준비합니다.
+5. Context7로 PyPI의 릴리스 메타데이터 확인 방법을 조사하고, Python 3.11과 호환되는 안정 버전을 [의존성 파일](../../backend/requirements.txt)에 명시합니다.
+6. `.venv`에 의존성을 설치하고 `pip check`를 실행합니다.
+
+Windows에서 Python 3.11.15로 직접 의존성 6개를 설치했고, 각 패키지를 임포트한 뒤 `pip check`를 통과했습니다.
 
 ---
 
 ### [ ] STEP 2. 백엔드 구현 
 
-> 원칙 2 적용: 구현 전 Solar-Pro4 연동 방식을 먼저 확인하세요.
-* Upstage 공식 문서를 반드시 먼저 확인하세요 [Upstage Console](https://console.upstage.ai/)
+**Solar Pro 4 연동 사전 확인 (TaskMaster #2)**
+
+1. 모델 표기는 **Solar Pro 4**, API 요청의 소문자 모델 ID는 `solar-pro4`입니다. Upstage Console의 버전 목록에서 이 별칭이 `solar-pro4-260806`에 대응하는 것을 확인했습니다. [Upstage 모델 문서](https://console.upstage.ai/docs/models/solar-pro-4)
+2. Upstage Console에서 발급한 키를 `UPSTAGE_API_KEY`로 전달합니다. 로컬에서는 `python-dotenv`로 저장소 루트의 `.env`를 읽고, 배포에서는 기존 런타임 환경 변수를 사용합니다. Upstage Chat Completions는 `https://api.upstage.ai/v1`을 기본 URL로 안내하며, `Authorization: Bearer` 헤더로 인증합니다. [Upstage 시작 가이드](https://console.upstage.ai/docs/getting-started) · [Upstage 오류 코드](https://console.upstage.ai/docs/resources/error-codes)
+3. `langchain_upstage.ChatUpstage`에 `model="solar-pro4"`와 `base_url="https://api.upstage.ai/v1"`을 지정합니다. 수신 대상별 지시를 `SystemMessage`, 원문을 `HumanMessage`로 구성해 `ainvoke()`로 보냅니다. `AIMessage.text`에서 변환 문장을 읽습니다. Upstage 응답의 본문은 `choices[0].message.content`이며, 기본 설정에서는 추론이 꺼져 있습니다. [LangChain Upstage 통합 문서](https://docs.langchain.com/oss/python/integrations/chat/upstage) · [Upstage Chat Completions 가이드](https://console.upstage.ai/docs/capabilities/generate/chat)
+4. 제공자 호출 실패와 빈 변환 결과는 변환 실패로 처리합니다. PRD 범위에 맞춰 `max_retries=0`을 지정하고, 공개 API는 §7의 500 응답을 반환합니다. 계정별 접근 권한과 실제 응답은 변환 서비스 구현 태스크에서 키를 사용해 확인합니다.
+
+모의 HTTP 응답으로 `/v1/chat/completions` 요청 경로, Bearer 인증 헤더, 메시지 역할, 응답 텍스트 추출과 429 오류가 재시도 없이 전달되는 동작을 확인했습니다.
 
 **구현 순서**
 
 1. `schemas.py` — 데이터 모델 정의(요청/응답 데이터 모델 정의)
 2. `templates.py` — 프롬프트 템플릿 작성(수신 대상별 프롬프트 템플릿 작성)
 3. `tone_converter.py` — 핵심 변환 로직 구현(LangChain + Solar-Pro4 연동)
-    * model="solar-Pro4"
+    * `model="solar-pro4"`
 4. `convert.py` — API 라우터 구현
 5. `main.py` — 메인 앱 설정(FastAPI 앱 + CORS 설정)
 6. 로컬 서버 실행 및 테스트 (`uvicorn main:app --reload`)
@@ -467,6 +486,8 @@ CSS도 같이 수정해줘.
 
 ```
 .env
+.env.local
+.venv/
 __pycache__/
 *.pyc
 .DS_Store
@@ -475,14 +496,7 @@ node_modules/
 
 ### requirements.txt
 
-```
-fastapi
-uvicorn
-langchain
-langchain-upstage
-python-dotenv
-pydantic
-```
+직접 의존성 및 버전은 [`backend/requirements.txt`](../../backend/requirements.txt)를 기준으로 합니다. PyPI의 `Requires-Python` 메타데이터로 Python 하한 호환성을 확인합니다. [PyPI 프로젝트 메타데이터](https://docs.pypi.org/project_metadata/#requires-python)
 
 ### 로컬 실행 명령어
 
