@@ -146,13 +146,14 @@
         "description": "개요서 §8, PRD §2·F-01~F-06·§8 STEP 3 ④ 및 AGENTS.md. 실제 페이지에서 전체 사용 흐름을 확인한다.",
         "details": "FastAPI 루트에서 HTML·CSS·JS가 정상 로드되는지 확인하고, frontend/index.html을 직접 열어 로컬 API 호출도 확인한다. 네 대상 선택과 대표 원문 변환을 수행한다. 지연 응답, 백엔드 오류와 연결 실패를 재현해 화면 복구 후 새 입력으로 다시 변환할 수 있는지 확인한다. 표시 문장을 실제로 붙여 넣어 복사 결과를 확인한다.",
         "testStrategy": "수신 대상 단일 선택, 미입력 안내, 로딩 표시와 해제, 결과 표시, 클립보드 복사, 오류 메시지와 UI 복구를 브라우저로 점검한다. 직접 열기에서 CORS 오류 없이 요청되는지 확인한다.",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "9",
           "10"
         ],
         "priority": "high",
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-04T08:19:26.344Z"
       },
       {
         "id": "12",
@@ -196,9 +197,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-04T08:15:42.630Z",
+      "lastModified": "2026-12-04T08:19:26.344Z",
       "taskCount": 14,
-      "completedCount": 10,
+      "completedCount": 11,
       "tags": [
         "master"
       ]
