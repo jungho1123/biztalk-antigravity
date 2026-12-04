@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>업무 말투 변환기</title>
     <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/app.js" defer></script>
 </head>
 <body>
     <main class="workspace">
@@ -34,7 +35,7 @@
                     <h2 class="panel-title" id="resultTitle">변환 결과</h2>
                     <button type="button" class="copy-btn" id="copyButton" disabled>복사하기</button>
                 </div>
-                <div class="result-body" id="resultBody" aria-busy="false">
+                <div class="result-body" id="resultBody">
                     <p class="muted" id="emptyResult">변환한 메시지가 여기에 표시됩니다.</p>
                     <p id="loadingMessage" role="status" hidden>말투를 변환하는 중입니다.</p>
                     <p class="result-text" id="outputText" role="status" hidden></p>

@@ -118,12 +118,13 @@
         "description": "PRD F-01~F-06과 §7·§8 STEP 3 ③·§9. frontend/js/app.js에서 순수 JavaScript로 화면 동작을 연결한다.",
         "details": "한 번에 하나의 수신 대상만 활성화한다. 원문이나 대상이 비어 있으면 요청 전 안내하고, 입력을 보존한 채 {text, target_audience}를 POST /api/convert로 보낸다. FastAPI와 Vercel에서 제공하는 페이지는 현재 출처의 상대 경로를 사용하고, HTML 파일을 직접 열어 확인하는 로컬 모드에서는 http://localhost:8000으로 호출한다. 요청 중 로딩을 표시하고 중복 제출을 막는다. 응답 상태를 확인해 성공하면 converted_text를 출력하고, 422·500·네트워크 오류를 안내하며 모든 경로에서 로딩을 해제한다. 결과 복사 버튼은 클립보드에 변환 문장만 복사하고 성공이나 실패를 알린다.",
         "testStrategy": "대상 단일 선택, 빠진 입력 안내와 요청 차단, 요청 본문, 지연 중 로딩과 중복 제출 차단, 성공 출력, 422·500·네트워크 실패 뒤 로딩 해제, 복사 내용과 피드백을 브라우저에서 확인한다.",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "8"
         ],
         "priority": "high",
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-04T08:11:52.275Z"
       },
       {
         "id": "10",
@@ -194,9 +195,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-04T08:10:19.680Z",
+      "lastModified": "2026-12-04T08:11:52.275Z",
       "taskCount": 14,
-      "completedCount": 8,
+      "completedCount": 9,
       "tags": [
         "master"
       ]
