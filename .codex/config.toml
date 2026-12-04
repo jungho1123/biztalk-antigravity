@@ -11,6 +11,12 @@ env_vars = ["CONTEXT7_API_KEY"]
 command = "cmd.exe"
 args = ["/d", "/c", "npx", "-y", "@executeautomation/playwright-mcp-server"]
 
+[mcp_servers.playwright.tools.playwright_evaluate]
+approval_mode = "approve"
+
+[mcp_servers.playwright.tools.playwright_close]
+approval_mode = "approve"
+
 [mcp_servers.taskmaster]
 command = "cmd.exe"
 args = ["/d", "/c", "npx", "-y", "--package=task-master-ai@0.43.1", "task-master-ai"]
