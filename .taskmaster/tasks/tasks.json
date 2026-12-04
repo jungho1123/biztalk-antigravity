@@ -31,12 +31,13 @@
         "description": "PRD §6·§7·§8 STEP 2 ①. backend/models/schemas.py에서 변환 API의 JSON 계약과 입력 검증을 정의한다.",
         "details": "ConvertRequest에 필수 문자열 text(1자 이상)와 target_audience(boss, colleague, client, team 중 하나)를 정의한다. ConvertResponse는 converted_text, target_audience, original_text를 제공한다. original_text에는 받은 원문을 보존한다.",
         "testStrategy": "문서의 요청 예시, 1자 입력, 네 가지 수신 대상은 통과하고, 필수 필드 누락, 빈 문자열, 문자열이 아닌 값, 지원하지 않는 수신 대상은 모델 검증에서 거부되는지 확인한다.",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "1"
         ],
         "priority": "high",
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-04T07:13:05.536Z"
       },
       {
         "id": "4",
@@ -188,9 +189,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-03T08:53:53.509Z",
+      "lastModified": "2026-12-04T07:13:05.536Z",
       "taskCount": 14,
-      "completedCount": 2,
+      "completedCount": 3,
       "tags": [
         "master"
       ]
