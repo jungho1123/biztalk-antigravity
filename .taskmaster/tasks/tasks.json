@@ -89,12 +89,13 @@
         "description": "개요서 §8과 PRD F-01·F-02·F-04~F-06 및 §6·§8 STEP 3 ①~②·§9. 기본 화면을 HTML5와 CSS3으로 작성한다.",
         "details": "frontend/index.html과 frontend/css/style.css에 원문 입력창, 상사/임원·타팀 동료·고객/외부·팀 내 동료 선택 버튼, 변환 버튼, 로딩 및 오류 표시 영역, 결과 영역과 복사 버튼을 배치한다. 선택 버튼에 네 API 코드를 연결하고 선택 상태는 PRD 예시처럼 파란 배경으로 표시한다.",
         "testStrategy": "브라우저에서 입력, 선택, 변환, 결과, 복사에 필요한 요소가 보이고 네 버튼의 데이터가 API 코드와 일치하는지 확인한다. 선택 스타일이 일반 상태와 시각적으로 구분되는지 확인한다.",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "1"
         ],
         "priority": "high",
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-04T08:09:02.703Z"
       },
       {
         "id": "8",
@@ -192,9 +193,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-04T08:06:58.566Z",
+      "lastModified": "2026-12-04T08:09:02.704Z",
       "taskCount": 14,
-      "completedCount": 6,
+      "completedCount": 7,
       "tags": [
         "master"
       ]
