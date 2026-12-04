@@ -132,12 +132,13 @@
         "description": "PRD §2·§7·§8 STEP 2 ⑥ 및 AGENTS.md. 로컬에서 서비스 계약과 실제 모델 연동을 확인한다.",
         "details": "Python 가상환경으로 FastAPI를 실행하고 /health와 /docs를 확인한다. PRD의 한국어 원문을 동일하게 유지해 boss, colleague, client, team 각각을 실제 Solar-Pro4로 변환한다. 응답 필드·원문 보존·대상별 말투·빈 결과 여부를 검토한다. 잘못된 요청의 422와 재현 가능한 제공자 실패의 500 및 오류 본문을 확인한다.",
         "testStrategy": "네 수신 대상 모두 200, 누락·빈 원문·미지원 대상은 422, 제어된 제공자 실패는 500을 확인한다. /health의 상태와 Swagger에서 변환 요청을 보낼 수 있는지 함께 점검한다.",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "8"
         ],
         "priority": "high",
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-04T08:15:42.629Z"
       },
       {
         "id": "11",
@@ -195,9 +196,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-04T08:11:52.275Z",
+      "lastModified": "2026-12-04T08:15:42.630Z",
       "taskCount": 14,
-      "completedCount": 9,
+      "completedCount": 10,
       "tags": [
         "master"
       ]

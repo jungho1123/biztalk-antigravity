@@ -15,6 +15,7 @@ def _get_chat_model() -> ChatUpstage:
     return ChatUpstage(
         model="solar-pro-4",
         base_url="https://api.upstage.ai/v1",
+        temperature=0,
         max_retries=0,
         timeout=30,
     )
