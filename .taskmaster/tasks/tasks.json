@@ -161,12 +161,13 @@
         "description": "개요서 §6·§7 및 PRD §2·§8 STEP 4 ①. 배포에 사용할 GitHub 저장소에 검증된 전체 코드를 올린다.",
         "details": "확인된 프로젝트 저장소에 백엔드, 프론트엔드, 의존성 파일과 필요한 설정을 커밋하고 배포 대상 브랜치에 푸시한다. 커밋 전 스테이징된 파일에서 루트 .env, 실제 API 키, 가상환경이 빠졌는지 확인한다.",
         "testStrategy": "GitHub의 대상 브랜치에 기대한 커밋과 필수 파일이 보이는지 확인하고 .env와 실제 키가 포함되지 않았는지 점검한다.",
-        "status": "pending",
+        "status": "blocked",
         "dependencies": [
           "11"
         ],
         "priority": "medium",
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-04T08:20:35.403Z"
       },
       {
         "id": "13",
@@ -197,7 +198,7 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-04T08:19:26.344Z",
+      "lastModified": "2026-12-04T08:20:35.403Z",
       "taskCount": 14,
       "completedCount": 11,
       "tags": [
