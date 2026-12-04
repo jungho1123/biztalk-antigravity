@@ -74,13 +74,14 @@
         "description": "PRD F-03 및 §6·§7·§8 STEP 2 ④. backend/routers/convert.py에서 요청 검증, 변환 서비스 호출, 응답 직렬화를 연결한다.",
         "details": "유효한 요청을 변환 서비스에 전달하고 200 JSON에 converted_text, target_audience, original_text를 담는다. 요청 유효성 오류에는 422를 반환하고, text 누락에는 PRD 예시의 detail 메시지를 적용한다. 제공자 실패 시 500과 {\"detail\":\"LLM API 호출 중 오류가 발생했습니다.\"}를 반환한다.",
         "testStrategy": "변환 서비스를 제어해 200의 필드와 값, 잘못된 입력의 422 및 서비스 호출 차단, 제공자 예외의 500과 사용자 메시지를 확인한다.",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "3",
           "5"
         ],
         "priority": "high",
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-04T08:06:58.566Z"
       },
       {
         "id": "7",
@@ -191,9 +192,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-04T08:05:49.047Z",
+      "lastModified": "2026-12-04T08:06:58.566Z",
       "taskCount": 14,
-      "completedCount": 5,
+      "completedCount": 6,
       "tags": [
         "master"
       ]
