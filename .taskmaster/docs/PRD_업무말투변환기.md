@@ -118,7 +118,7 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 | 프론트엔드 | HTML5 / CSS3 / JavaScript (ES6+) | 프레임워크 없음 |
 | 백엔드 | Python 3.11+ / FastAPI / Uvicorn | |
 | AI 연동 | 최신 langchain / langchain-upstage | |
-| AI 모델 | Upstage Solar Pro 4 | API 모델 ID `solar-pro4` |
+| AI 모델 | Upstage Solar Pro 4 | API 모델 ID `solar-pro-4` |
 | 환경 변수 | python-dotenv | `.env` 파일 관리 |
 | 버전 관리 | Git / GitHub | |
 | 배포 | Vercel | 프론트엔드와 백엔드 배포 |
@@ -318,9 +318,9 @@ Windows에서 Python 3.11.15로 직접 의존성 6개를 설치했고, 각 패�
 
 **Solar Pro 4 연동 사전 확인 (TaskMaster #2)**
 
-1. 모델 표기는 **Solar Pro 4**, API 요청의 소문자 모델 ID는 `solar-pro4`입니다. Upstage Console의 버전 목록에서 이 별칭이 `solar-pro4-260806`에 대응하는 것을 확인했습니다. [Upstage 모델 문서](https://console.upstage.ai/docs/models/solar-pro-4)
+1. 모델 표기는 **Solar Pro 4**, API 요청의 소문자 모델 ID는 `solar-pro-4`입니다. Upstage Console의 버전 목록에서 이 별칭이 `solar-pro-4-260806`에 대응하는 것을 확인했습니다. [Upstage 모델 문서](https://console.upstage.ai/docs/models/solar-pro-4)
 2. Upstage Console에서 발급한 키를 `UPSTAGE_API_KEY`로 전달합니다. 로컬에서는 `python-dotenv`로 저장소 루트의 `.env`를 읽고, 배포에서는 기존 런타임 환경 변수를 사용합니다. Upstage Chat Completions는 `https://api.upstage.ai/v1`을 기본 URL로 안내하며, `Authorization: Bearer` 헤더로 인증합니다. [Upstage 시작 가이드](https://console.upstage.ai/docs/getting-started) · [Upstage 오류 코드](https://console.upstage.ai/docs/resources/error-codes)
-3. `langchain_upstage.ChatUpstage`에 `model="solar-pro4"`와 `base_url="https://api.upstage.ai/v1"`을 지정합니다. 수신 대상별 지시를 `SystemMessage`, 원문을 `HumanMessage`로 구성해 `ainvoke()`로 보냅니다. `AIMessage.text`에서 변환 문장을 읽습니다. Upstage 응답의 본문은 `choices[0].message.content`이며, 기본 설정에서는 추론이 꺼져 있습니다. [LangChain Upstage 통합 문서](https://docs.langchain.com/oss/python/integrations/chat/upstage) · [Upstage Chat Completions 가이드](https://console.upstage.ai/docs/capabilities/generate/chat)
+3. `langchain_upstage.ChatUpstage`에 `model="solar-pro-4"`와 `base_url="https://api.upstage.ai/v1"`을 지정합니다. 수신 대상별 지시를 `SystemMessage`, 원문을 `HumanMessage`로 구성해 `ainvoke()`로 보냅니다. `AIMessage.text`에서 변환 문장을 읽습니다. Upstage 응답의 본문은 `choices[0].message.content`이며, 기본 설정에서는 추론이 꺼져 있습니다. [LangChain Upstage 통합 문서](https://docs.langchain.com/oss/python/integrations/chat/upstage) · [Upstage Chat Completions 가이드](https://console.upstage.ai/docs/capabilities/generate/chat)
 4. 제공자 호출 실패와 빈 변환 결과는 변환 실패로 처리합니다. PRD 범위에 맞춰 `max_retries=0`을 지정하고, 공개 API는 §7의 500 응답을 반환합니다. 계정별 접근 권한과 실제 응답은 변환 서비스 구현 태스크에서 키를 사용해 확인합니다.
 
 모의 HTTP 응답으로 `/v1/chat/completions` 요청 경로, Bearer 인증 헤더, 메시지 역할, 응답 텍스트 추출과 429 오류가 재시도 없이 전달되는 동작을 확인했습니다.
@@ -330,7 +330,7 @@ Windows에서 Python 3.11.15로 직접 의존성 6개를 설치했고, 각 패�
 1. `schemas.py` — 데이터 모델 정의(요청/응답 데이터 모델 정의)
 2. `templates.py` — 프롬프트 템플릿 작성(수신 대상별 프롬프트 템플릿 작성)
 3. `tone_converter.py` — 핵심 변환 로직 구현(LangChain + Solar-Pro4 연동)
-    * `model="solar-pro4"`
+    * `model="solar-pro-4"`
 4. `convert.py` — API 라우터 구현
 5. `main.py` — 메인 앱 설정(FastAPI 앱 + CORS 설정)
 6. 로컬 서버 실행 및 테스트 (`uvicorn main:app --reload`)
