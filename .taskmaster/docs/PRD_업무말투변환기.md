@@ -307,7 +307,7 @@ FastAPI는 Swagger UI를 기본 제공하므로 서버가 기동 중인 상태�
 2. PRD의 `backend/`와 `frontend/` 디렉토리 구조를 준비합니다.
 3. `.gitignore`에서 `.env`, `.venv/`, Python 캐시와 로컬 의존성 디렉토리가 제외되는지 확인합니다.
 4. 루트 `.env`에서 `UPSTAGE_API_KEY`를 준비합니다.
-5. Context7로 PyPI의 릴리스 메타데이터 확인 방법을 조사하고, Python 3.11과 호환되는 안정 버전을 [의존성 파일](../../backend/requirements.txt)에 명시합니다.
+5. Context7로 PyPI의 릴리스 메타데이터 확인 방법을 조사하고, Python 3.11과 호환되는 안정 버전을 [루트 의존성 파일](../../requirements.txt)에 명시합니다.
 6. `.venv`에 의존성을 설치하고 `pip check`를 실행합니다.
 
 Windows에서 Python 3.11.15로 직접 의존성 6개를 설치했고, 각 패키지를 임포트한 뒤 `pip check`를 통과했습니다.
@@ -496,7 +496,7 @@ node_modules/
 
 ### requirements.txt
 
-직접 의존성 및 버전은 [`backend/requirements.txt`](../../backend/requirements.txt)를 기준으로 합니다. PyPI의 `Requires-Python` 메타데이터로 Python 하한 호환성을 확인합니다. [PyPI 프로젝트 메타데이터](https://docs.pypi.org/project_metadata/#requires-python)
+직접 의존성과 버전은 루트 [`requirements.txt`](../../requirements.txt)에 명시합니다. 로컬 설치 명령이 사용하는 [`backend/requirements.txt`](../../backend/requirements.txt)는 같은 목록을 참조합니다. PyPI의 `Requires-Python` 메타데이터로 Python 하한 호환성을 확인합니다. [PyPI 프로젝트 메타데이터](https://docs.pypi.org/project_metadata/#requires-python)
 
 ### 로컬 실행 명령어
 
